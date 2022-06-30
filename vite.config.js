@@ -4,14 +4,13 @@ import react from '@vitejs/plugin-react'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  server: {
-    proxy: {
-      '/api': {
-        target: 'http://localhost:4000',
-        secure: false,
-        ws: true,
-      },
-    }
-  },
-  base: process.env.NODE_ENV === 'production' ? '/webapp/' : '/',
+  // server: {
+  //   proxy: {
+  //     '/api/graphiql': {
+  //       target: 'https://sample-elixir-phoenix-graphql.herokuapp.com',
+  //       secure: false,
+  //       ws: true,
+  //     },
+  //   }
+  // },
 })

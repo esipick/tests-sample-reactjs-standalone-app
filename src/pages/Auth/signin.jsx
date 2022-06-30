@@ -9,10 +9,15 @@ import {  Link } from 'react-router-dom';
 import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-import axios from 'axios'
+import FormHelperText from '@mui/material/FormHelperText';
 // import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import Typography from '@mui/material/Typography';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { useMutation } from '@apollo/client'
+import { LOGIN } from '../../apollo/requests'
+import { setLSItem } from '../../utils'
+
+import { useNavigate } from 'react-router-dom';
 
 function Copyright(props) {
   return (
@@ -30,9 +35,22 @@ function Copyright(props) {
 const theme = createTheme();
 
 export default function SignInSide() {
+  const [loginData, { loading, error, data }] = useMutation(LOGIN);
+  const navigate = useNavigate()
+ 
+  if(data) {
+    setLSItem('Access_Token',data.login.token)
+    setLSItem('USER',data.login.user)
+    navigate('/home', { replace: true })
+  }
   const handleSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    loginData({ variables:{
+      email: data.get('email'),
+      password: data.get('password')
+    }
+    })
     console.log({
       email: data.get('email'),
       password: data.get('password'),
@@ -98,6 +116,8 @@ export default function SignInSide() {
                 control={<Checkbox value="remember" color="primary" />}
                 label="Remember me"
               />
+              <FormHelperText style={{ color: 'red'}} variant="standard" id="component-error-text">{error ? error.message : ""}</FormHelperText>
+
               <Button
                 type="submit"
                 fullWidth
@@ -108,10 +128,10 @@ export default function SignInSide() {
               </Button>
               <Grid container>
                 <Grid item xs>
-                <Link to="/signup">Forgot password?</Link><br/>
+                <Link to="/register">Forgot password?</Link><br/>
                 </Grid>
                 <Grid item>
-                <Link to="/signup">Don't have an account? Sign Up</Link><br/>
+                <Link to="/register">Don't have an account? Sign Up</Link><br/>
                 </Grid>
               </Grid>
               <Copyright sx={{ mt: 5 }} />

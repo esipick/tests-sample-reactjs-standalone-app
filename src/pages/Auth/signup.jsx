@@ -3,17 +3,18 @@ import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import CssBaseline from '@mui/material/CssBaseline';
 import TextField from '@mui/material/TextField';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
+import { useMutation } from '@apollo/client';
 // import Link from '@mui/material/Link';
 import {  Link } from 'react-router-dom';
-
+import FormHelperText from '@mui/material/FormHelperText';
 import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 // import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import Typography from '@mui/material/Typography';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { REGISTER_USER} from '../../apollo/requests'
+import { useNavigate } from 'react-router-dom';
 
 function Copyright(props) {
   return (
@@ -31,14 +32,36 @@ function Copyright(props) {
 const theme = createTheme();
 
 export default function SignInSide() {
+
+  const [signUpData, { loading, error, data }] = useMutation(REGISTER_USER);
+  const [isValid, setIsValid] = React.useState(false)
+  const [password, setPassword] = React.useState('')
+  const navigate = useNavigate()
+  if(data){
+    navigate('/', {replace: true})
+  }
   const handleSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    console.log({
-      email: data.get('email'),
-      password: data.get('password'),
-    });
+
+    signUpData({variables: {
+      input: {
+        email: data.get('email'),
+        username: data.get('email'),
+        firstName: data.get('fname'),
+        lastName: data.get('lname'),
+        password: data.get('password'),
+        passwordConfirmation: data.get('confirm-password'),
+      }
+    }})
   };
+  const checkPasswrod = (cp) => {
+    if(password !== cp){
+      setIsValid(true)
+    } else if(password === cp){
+      setIsValid(false)
+    }
+  }
 
   return (
     <ThemeProvider theme={theme}>
@@ -121,6 +144,8 @@ export default function SignInSide() {
                 type="password"
                 id="password"
                 autoComplete="current-password"
+                error={isValid}
+                onChange={(e) => {setPassword(e.target.value)}}
               />
               <TextField
                 margin="normal"
@@ -131,13 +156,16 @@ export default function SignInSide() {
                 type="password"
                 id="confirm-password"
                 autoComplete="current-password"
+                onChange={(e) => checkPasswrod(e.target.value)}
+                error={isValid}
               />
-             
+             { isValid ? (<FormHelperText style={{ color: 'red'}} variant="standard" id="component-error-text">Password Does Not Match</FormHelperText>) : ''}
               <Button
                 type="submit"
                 fullWidth
                 variant="contained"
                 sx={{ mt: 3, mb: 2 }}
+                disabled={isValid}
               >
                 Sign Up
               </Button>

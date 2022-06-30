@@ -8,7 +8,8 @@ import NotFound from "./pages/NotFound";
 export default (
   <Routes>
     <Route path="/" element={<Home />} />
-    <Route path="/count" element={<Count />} />
+    <Route path="/register" element={<Count />} />
+    <Route path="/home" element={<Home />} />
     <Route path="*" element={<NotFound />} />
   </Routes>
 );
