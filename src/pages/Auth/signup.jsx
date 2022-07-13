@@ -52,6 +52,7 @@ export default function SignInSide() {
         lastName: data.get('lname'),
         password: data.get('password'),
         passwordConfirmation: data.get('confirm-password'),
+        platform: "REACT"
       }
     }})
   };

@@ -9,3 +9,7 @@ export const getLSItem = (key,) => {
     } 
     return null;
 }
+
+export const signOut = () => {
+    localStorage.clear()
+}
