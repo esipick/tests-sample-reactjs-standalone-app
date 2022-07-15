@@ -15,7 +15,7 @@ import Typography from '@mui/material/Typography';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { useMutation } from '@apollo/client'
 import { LOGIN } from '../../apollo/requests'
-import { setLSItem } from '../../utils'
+import { getLSItem, setLSItem } from '../../utils'
 
 import { useNavigate } from 'react-router-dom';
 
@@ -52,11 +52,15 @@ export default function SignInSide() {
       platform: "REACT"
     }
     })
-    console.log({
-      email: data.get('email'),
-      password: data.get('password'),
-    });
+   
   };
+  React.useEffect(() => {
+    let token = getLSItem('Access_Token')
+
+    if(token){
+      navigate('/home', { replace: true })
+    }
+  }, [])
 
   return (
     <ThemeProvider theme={theme}>
