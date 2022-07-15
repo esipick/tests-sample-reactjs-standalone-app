@@ -6,6 +6,7 @@ import SignUp from './pages/Auth/signup'
 import Home from './pages/Home'
 import Settings from './pages/settings'
 import EmailVerification from "./pages/Others/email-verfication";
+import SecondaryEmailVerification  from "./pages/Others/secondary-email-verification";
 
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         <Route path="/Home" element={<Home/>}/>
         <Route path="/settings" element={<Settings/>}/>
         <Route path="/email-verification/:emailId/:code" element={<EmailVerification />} />
+        <Route path="/secondary-email-verification/:emailId/:code" element={<SecondaryEmailVerification />} />
       </Routes>
     </BrowserRouter>
   );
