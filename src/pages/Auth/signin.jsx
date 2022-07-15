@@ -48,7 +48,8 @@ export default function SignInSide() {
     const data = new FormData(event.currentTarget);
     loginData({ variables:{
       email: data.get('email'),
-      password: data.get('password')
+      password: data.get('password'),
+      platform: "REACT"
     }
     })
     console.log({
